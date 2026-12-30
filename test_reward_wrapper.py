@@ -44,23 +44,35 @@ class RewardTests(unittest.TestCase):
                 self.assertAlmostEqual(env.step(2)[1], expected[0])
 
     def test_real_environment_unchanged(self):
-        base, wrapped = gym.make("LunarLander-v3"), RewardShaping(gym.make("LunarLander-v3"), "time", 0.1)
-        try:
-            a, _ = base.reset(seed=10)
-            b, _ = wrapped.reset(seed=10)
-            np.testing.assert_array_equal(a, b)
-            for action in [0, 2, 1, 3] * 5:
-                a, raw, end, cut, _ = base.step(action)
-                b, shaped, end2, cut2, info = wrapped.step(action)
-                np.testing.assert_array_equal(a, b)
-                self.assertAlmostEqual(raw, info["original_reward"])
-                self.assertAlmostEqual(raw - 0.1, shaped)
-                self.assertEqual((end, cut), (end2, cut2))
-                if end or cut:
-                    break
-        finally:
-            base.close()
-            wrapped.close()
+        # Real approved settings; identical seeded actions must produce precisely
+        # the same simulator trajectory and episode boundaries for every mode.
+        for mode in ("time", "flawed", "corrected"):
+            with self.subTest(mode=mode):
+                base = gym.make("LunarLander-v3")
+                wrapped = RewardShaping(gym.make("LunarLander-v3"), mode, 0.05, 0.10, 0.20)
+                try:
+                    a, _ = base.reset(seed=10)
+                    b, _ = wrapped.reset(seed=10)
+                    np.testing.assert_array_equal(a, b)
+                    self.assertEqual(base.spec.max_episode_steps, 1000)
+                    self.assertEqual(wrapped.action_space.n, 4)
+                    self.assertEqual(wrapped.observation_space.shape, (8,))
+                    rng = np.random.default_rng(10)
+                    for _ in range(1000):
+                        action = int(rng.integers(4))
+                        a, raw, end, cut, _ = base.step(action)
+                        b, shaped, end2, cut2, info = wrapped.step(action)
+                        np.testing.assert_array_equal(a, b)
+                        self.assertAlmostEqual(raw, info["original_reward"])
+                        self.assertAlmostEqual(raw - 0.05 + info["reward_bonus"], shaped)
+                        self.assertEqual((end, cut), (end2, cut2))
+                        if end or cut:
+                            break
+                    self.assertTrue(end or cut)
+                finally:
+                    base.close()
+                    wrapped.close()
+
 
 
 if __name__ == "__main__":
