@@ -1,0 +1,17 @@
+{
+  "note": "Training is ongoing; these files are an interim snapshot, not completed model evaluations.",
+  "runs": [
+    {
+      "seed": 42,
+      "latest_logged_steps": 299008,
+      "latest_logged_ep_rew_mean": 62.58633734000001,
+      "completed_model_exists": false
+    },
+    {
+      "seed": 43,
+      "latest_logged_steps": 358400,
+      "latest_logged_ep_rew_mean": 146.81799091000002,
+      "completed_model_exists": false
+    }
+  ]
+}
