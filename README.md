@@ -54,6 +54,7 @@ python experiments.py flawed --seed 42 --output results/flawed-42 --time-penalty
 python experiments.py corrected --seed 42 --output results/corrected-42 --time-penalty 0.05 --upright-threshold 0.10 --speed-threshold 0.20 --record 10
 python plot_results.py
 python compare_experiments.py
+python verify_results.py
 ```
 
 For a complete per-seed run from fresh output files, first run the random demonstration and then use `python run_experiment_sequence.py --seed 42` and `python run_experiment_sequence.py --seed 43`. Each independent seed follows baseline, fee, flawed, corrected; the two seeds may run concurrently.
