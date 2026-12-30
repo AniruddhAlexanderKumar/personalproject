@@ -1,0 +1,120 @@
+{
+  "environment": "LunarLander-v3",
+  "mode": "random",
+  "episodes": [
+    {
+      "episode": 1,
+      "seed": 10000,
+      "score": -129.89749997411258,
+      "frames": 66,
+      "terminated": true,
+      "truncated": false,
+      "terminal_reward": -100.0,
+      "final_x": -0.24914255738258362,
+      "both_legs_contact": false
+    },
+    {
+      "episode": 2,
+      "seed": 10001,
+      "score": -202.1428190561818,
+      "frames": 94,
+      "terminated": true,
+      "truncated": false,
+      "terminal_reward": -100.0,
+      "final_x": 0.6765764355659485,
+      "both_legs_contact": false
+    },
+    {
+      "episode": 3,
+      "seed": 10002,
+      "score": -219.30121283935426,
+      "frames": 107,
+      "terminated": true,
+      "truncated": false,
+      "terminal_reward": -100.0,
+      "final_x": 0.9971565008163452,
+      "both_legs_contact": false
+    },
+    {
+      "episode": 4,
+      "seed": 10003,
+      "score": -106.88211911961662,
+      "frames": 82,
+      "terminated": true,
+      "truncated": false,
+      "terminal_reward": -100.0,
+      "final_x": 0.005544853396713734,
+      "both_legs_contact": false
+    },
+    {
+      "episode": 5,
+      "seed": 10004,
+      "score": -246.32212169698172,
+      "frames": 103,
+      "terminated": true,
+      "truncated": false,
+      "terminal_reward": -100.0,
+      "final_x": -0.11103878170251846,
+      "both_legs_contact": false
+    },
+    {
+      "episode": 6,
+      "seed": 10005,
+      "score": -238.57919223623566,
+      "frames": 100,
+      "terminated": true,
+      "truncated": false,
+      "terminal_reward": -100.0,
+      "final_x": -0.0005790710565634072,
+      "both_legs_contact": false
+    },
+    {
+      "episode": 7,
+      "seed": 10006,
+      "score": -187.14380840284008,
+      "frames": 101,
+      "terminated": true,
+      "truncated": false,
+      "terminal_reward": -100.0,
+      "final_x": -0.7882381677627563,
+      "both_legs_contact": true
+    },
+    {
+      "episode": 8,
+      "seed": 10007,
+      "score": -126.81693522833352,
+      "frames": 103,
+      "terminated": true,
+      "truncated": false,
+      "terminal_reward": -100.0,
+      "final_x": 0.7219898104667664,
+      "both_legs_contact": false
+    },
+    {
+      "episode": 9,
+      "seed": 10008,
+      "score": -126.09382963510338,
+      "frames": 96,
+      "terminated": true,
+      "truncated": false,
+      "terminal_reward": -100.0,
+      "final_x": 0.2661247253417969,
+      "both_legs_contact": true
+    },
+    {
+      "episode": 10,
+      "seed": 10009,
+      "score": -342.14373980170785,
+      "frames": 101,
+      "terminated": true,
+      "truncated": false,
+      "terminal_reward": -100.0,
+      "final_x": -0.9574292302131653,
+      "both_legs_contact": false
+    }
+  ],
+  "mean_score": -192.53232779904675,
+  "std_score": 69.445567105316,
+  "mean_frames": 95.3,
+  "solved": false
+}

@@ -1,0 +1,10 @@
+test_modes (test_reward_wrapper.RewardTests.test_modes) ... ok
+test_real_environment_unchanged (test_reward_wrapper.RewardTests.test_real_environment_unchanged) ... <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+<frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.160s
+
+OK
