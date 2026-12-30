@@ -4,7 +4,7 @@
 
 This project is prepared from Hari's Google Doc *Training an AI to land a rocket with reward shaping: how it works and how to build it*.
 
-The target repository is `AniruddhAlexanderKumar/personalproject`, initially empty. The document does not assign numeric thresholds for upright/slow or the small step fee; the reward experiment CLI therefore requires them explicitly. Unit-test constants are test fixtures, not selected research parameters.
+The target repository is `AniruddhAlexanderKumar/personalproject`, initially empty. The document does not assign numeric thresholds for upright/slow or the small step fee. The project uses the explicitly approved values: a fee of 0.05 points per frame, absolute angle below 0.10 radians, and magnitude of the original x/y velocity observations below 0.20. Unit-test constants are test fixtures, not experiment settings.
 
 ## Environment
 
@@ -40,20 +40,23 @@ python baseline.py evaluate --model results/baseline-42/model.zip --seed 10000 -
 python baseline.py evaluate --model results/baseline-43/model.zip --seed 10000 --episodes 10 --output results/baseline-43/raw-eval
 ```
 
-3. Supply the numeric values once they have been agreed, using identical values for the experiments and seeds. The shaped run trains with a Gymnasium wrapper around the unmodified environment. The three formulas, expressed as additions to the built-in reward, are:
+3. Use the approved numeric values consistently across experiments and seeds. The shaped run trains with a Gymnasium wrapper around the unmodified environment. The three formulas, expressed as additions to the built-in reward, are:
 
 - Time: subtract the small fee each frame.
 - Flawed: subtract the fee and add 1 every frame in which the rocket is upright and slow (absolute angle below the agreed tolerance and the magnitude of the original x/y velocity observation below the agreed speed tolerance).
 - Corrected: subtract the fee and add the change in the very same binary upright/slow score since the preceding observation. Staying in the good state yields zero bonus. Leaving it subtracts the previous gain. The previous score is initialized from the reset observation. This is a minimal, literal interpretation of the change-between-frames fix, not an additional reward term.
 
-Run each command for seeds 42 and 43, substituting **confirmed** numbers for the uppercase placeholders. Each run saves its model and evaluates with and without its training wrapper on the same ten held-out seeds. No numerical reward settings are selected automatically.
+Run each command for seeds 42 and 43, using the approved numbers shown below. Each run saves its model and evaluates with and without its training wrapper on the same ten held-out seeds. These settings are explicitly supplied to the CLI rather than silently defaulted. New runs also save intermediate checkpoints every 100,000 environment steps for recovery.
 
 ```bash
-python experiments.py time --seed 42 --output results/time-42 --time-penalty FEE
-python experiments.py flawed --seed 42 --output results/flawed-42 --time-penalty FEE --upright-threshold ANGLE --speed-threshold SPEED --record 10
-python experiments.py corrected --seed 42 --output results/corrected-42 --time-penalty FEE --upright-threshold ANGLE --speed-threshold SPEED --record 10
+python experiments.py time --seed 42 --output results/time-42 --time-penalty 0.05
+python experiments.py flawed --seed 42 --output results/flawed-42 --time-penalty 0.05 --upright-threshold 0.10 --speed-threshold 0.20 --record 10
+python experiments.py corrected --seed 42 --output results/corrected-42 --time-penalty 0.05 --upright-threshold 0.10 --speed-threshold 0.20 --record 10
 python plot_results.py
+python compare_experiments.py
 ```
+
+For a complete per-seed run from fresh output files, first run the random demonstration and then use `python run_experiment_sequence.py --seed 42` and `python run_experiment_sequence.py --seed 43`. Each independent seed follows baseline, fee, flawed, corrected; the two seeds may run concurrently.
 
 Inspect the flawed recordings and corresponding frame data to verify whether hovering occurs rather than assuming that a high shaped score signifies success. The comparison criterion is **mean raw reward ≥ 200 over at least ten attempts**, never the shaped training reward. A failed run must remain identified as such.
 
@@ -61,4 +64,4 @@ Inspect the flawed recordings and corresponding frame data to verify whether hov
 
 The random agent was evaluated on ten attempts (seeds 10000–10009), with a mean raw reward of -192.5323 and mean episode length of 95.3 frames. Every attempt ended with a -100 terminal reward; three actual clips are available.
 
-Status of later experiments is deliberately not asserted until the runs finish and the required reward settings are agreed. Logs without a completed model and evaluation are preliminary results, not solved agents.
+Status of later experiments is deliberately not asserted until the runs finish. Logs without a completed model and evaluation are preliminary results, not solved agents.

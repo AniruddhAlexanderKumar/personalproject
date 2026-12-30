@@ -10,6 +10,7 @@ import numpy as np
 import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.logger import configure
+from stable_baselines3.common.callbacks import CheckpointCallback
 from stable_baselines3.common.monitor import Monitor
 
 ENV_ID = "LunarLander-v3"
@@ -87,7 +88,9 @@ def train(output: Path, seed: int, steps: int, wrap=None, reward_settings=None):
                     device="cpu", verbose=1)
         model.set_logger(configure(str(output), ["stdout", "csv"]))
         start = time.monotonic()
-        model.learn(total_timesteps=steps)
+        checkpoint = CheckpointCallback(save_freq=100_000, save_path=str(output / "checkpoints"),
+                                        name_prefix="ppo")
+        model.learn(total_timesteps=steps, callback=checkpoint)
         elapsed = time.monotonic() - start
         model.save(output / "model")
         (output / "training.json").write_text(json.dumps({"seed": seed, "requested_steps": steps,
